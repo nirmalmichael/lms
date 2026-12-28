@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMS Login</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<h2 align="center">NextGen LMS - Login</h2>
+	<p th:if="${message}" th:text="${message}"
+		style="color: green; text-align: center"></p>
+	<p th:if="${error}" th:text="${error}"
+		style="color: red; text-align: center"></p>
+	<form th:action="@{/login}" method="post">
+		<label for="memberId">Member ID</label> <input type="text"
+			id="memberId" name="memberId" required autofocus> <label
+			for="password">Password</label> <input type="password" id="password"
+			name="password" required>
+		<button type="submit">Login</button>
+	</form>
+	<p style="text-align: center">
+		Do you have any account? <a th:href="@{/member/new}">register new
+			member !! </a>
+	</p>
+</body>
+</html>

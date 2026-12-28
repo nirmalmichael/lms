@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Borrowing Records</title>
+</head>
+<body>
+    <h2>Borrowing Records</h2>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Book</th>
+            <th>Member</th>
+            <th>Borrowed Date</th>
+            <th>Returned Date</th>
+        </tr>
+
+        <tr th:each="borrowing : ${borrowings}">
+            <td th:text="${borrowing.id}"></td>
+            <td th:text="${borrowing.book.title}"></td>
+            <td th:text="${borrowing.member.name}"></td>
+            <td th:text="${borrowing.borrowDate}"></td>
+            <td th:text="${borrowing.returnDate != null
+                ? borrowing.returnDate : 'Not returned yet'}"></td>
+        </tr>
+    </table>
+</body>
+</html>

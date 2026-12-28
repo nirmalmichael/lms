@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Books</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"
+	href="../static/css/style.css">
+</head>
+<body>
+	<h2>NextGen LMS</h2>
+	<h2 align="center">Books</h2>
+
+	<p th:if="${message}" th:text="${message}" style="color: green;"></p>
+	<p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+	<table>
+		<thead>
+			<tr>
+				<th>Title</th>
+				<th>Author</th>
+				<th>ISBN</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="book : ${books}" th:if="${book != null}">
+				<td th:text="${book.title}"></td>
+				<td th:text="${book.author}"></td>
+				<td th:text="${book.isbn}"></td>
+				<td>
+					<a th:href="@{/book/edit/{id}(id=${book.id})}">Edit</a>
+					<a th:href="@{/book/delete/{id}(id=${book.id})}"
+						onclick="return confirm('Delete this book?')">Delete</a>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<a th:href="@{/borrow}">Borrow Book</a>
+	<a th:href="@{/return}">Return Book</a>
+	<a th:href="@{/book/new}">Add New Book</a>
+	<a th:href="@{/members}">Members</a>
+	<form th:action="@{/logout}" method="post" style="max-width: 160px; margin: 10px 0; padding: 0; border: 0; background: transparent;">
+		<button type="submit">Logout</button>
+	</form>
+</body>
+</html>
